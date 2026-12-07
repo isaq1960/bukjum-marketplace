@@ -19,10 +19,27 @@ import { products, endpoint } from '../../data.js';
         <p class="eyebrow">HOW IT WORKS</p>
         <h2>Reliable details<br /><em>help business move.</em></h2>
         <p class="body-copy">Tell us what material you have, how it is processed, your available monthly volume, and your location. Accurate details help us match your supply with industrial buyers.</p>
-        <div class="supplier-facts">
+                <div class="supplier-facts">
           <div><strong>01</strong><span>Share your materials and processing steps</span></div>
           <div><strong>02</strong><span>Tell us your volume, packaging and location</span></div>
           <div><strong>03</strong><span>We follow up to confirm commercial terms</span></div>
+        </div>
+        <div class="mt-8 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-6">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">EDE ROAD HUB, OSOGBO â€¢ INSTANT SETTLEMENT</p>
+          <h3 class="mt-1.5 text-lg font-extrabold text-slate-900">Need todayâ€™s farm-gate buying rates?</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-700">
+            Resin and cardboard rates adjust weekly with market demand. Deliver sorted plastics (PET, HDPE, PP), OCC paper/cardboard, or glass directly to <strong>No. 1, Oke Awon Street, Ede Road, Egbedi, Osogbo</strong> for verified scale weighing and instant paymentâ€”or request this weekâ€™s rate sheet on WhatsApp.
+          </p>
+          <div class="mt-4 flex flex-wrap gap-3">
+            <a
+              href="https://wa.me/2348064791798?text=Hello%20Bukjum%2C%20please%20share%20this%20week%27s%20farm-gate%20buying%20rates%20for%20recyclables."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center rounded-full bg-emerald-700 px-5 py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-emerald-800"
+            >
+              Request Weekly Price Sheet on WhatsApp â†’
+            </a>
+          </div>
         </div>
       </div>
       <div class="form-card supplier-contact-card">
@@ -83,8 +100,7 @@ import { products, endpoint } from '../../data.js';
           "hdpe-flakes": "HDPE Flakes",
           "pet-flakes": "PET Flakes",
           "occ-cardboard": "Paper & Cardboard (OCC)",
-          "cullet-glass": "Cullet & Glass",
-          "scrap-iron": "Ferrous & Scrap Iron"
+          "cullet-glass": "Cullet & Glass"
         };
         const targetName = slugMap[materialSlug];
         if (targetName) { selectElem.value = targetName; }

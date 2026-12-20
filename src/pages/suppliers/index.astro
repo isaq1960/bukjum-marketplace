@@ -1,5 +1,6 @@
 ﻿---
 import BaseLayout from '../../layouts/Base.astro';
+import InstantPayoutSteps from '../../components/InstantPayoutSteps.astro';
 import { products, endpoint } from '../../data.js';
 ---
 <BaseLayout
@@ -13,22 +14,27 @@ import { products, endpoint } from '../../data.js';
       <p>Bukjum connects verified material collectors, aggregators, and recycling plants with large-scale industrial manufacturing buyers.</p>
     </div>
   </section>
+
   <section class="section">
+    <div class="container">
+      <InstantPayoutSteps />
+    </div>
+
     <div class="container supplier-grid">
       <div>
         <p class="eyebrow">HOW IT WORKS</p>
         <h2>Reliable details<br /><em>help business move.</em></h2>
         <p class="body-copy">Tell us what material you have, how it is processed, your available monthly volume, and your location. Accurate details help us match your supply with industrial buyers.</p>
-                <div class="supplier-facts">
+        <div class="supplier-facts">
           <div><strong>01</strong><span>Share your materials and processing steps</span></div>
           <div><strong>02</strong><span>Tell us your volume, packaging and location</span></div>
           <div><strong>03</strong><span>We follow up to confirm commercial terms</span></div>
         </div>
         <div class="mt-8 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-6">
-          <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">EDE ROAD HUB, OSOGBO &bull INSTANT SETTLEMENT</p>
+          <p class="text-xs font-extrabold uppercase tracking-wider text-emerald-800">EDE ROAD HUB, OSOGBO • INSTANT SETTLEMENT</p>
           <h3 class="mt-1.5 text-lg font-extrabold text-slate-900">Need today's farm-gate buying rates?</h3>
           <p class="mt-2 text-sm leading-relaxed text-slate-700">
-            Resin and cardboard rates adjust weekly with market demand. Deliver sorted plastics (PET, HDPE, PP), OCC paper/cardboard, or glass directly to <strong>No. 1, Oke Awon Street, Ede Road, Egbedi, Osogbo</strong> for verified scale weighing and instant payment&mdash”or request this weekâ€™s rate sheet on WhatsApp.
+            Resin and cardboard rates adjust weekly with market demand. Deliver sorted plastics (PET, HDPE, PP), OCC paper/cardboard, or glass directly to <strong>No. 1, Oke Awon Street, Ede Road, Egbedi, Osogbo</strong> for verified scale weighing and instant payment — or request this week's rate sheet on WhatsApp.
           </p>
           <div class="mt-4 flex flex-wrap gap-3">
             <a
@@ -37,11 +43,12 @@ import { products, endpoint } from '../../data.js';
               rel="noopener noreferrer"
               class="inline-flex items-center justify-center rounded-full bg-emerald-700 px-5 py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-emerald-800"
             >
-             Request Weekly Price Sheet on WhatsApp
+              Request Weekly Price Sheet on WhatsApp
             </a>
           </div>
         </div>
       </div>
+
       <div class="form-card supplier-contact-card">
         <h2>Material Supply Offer Form</h2>
         <p>Submit your stock details to our commercial aggregation team.</p>
@@ -78,7 +85,7 @@ import { products, endpoint } from '../../data.js';
               <textarea id="supplier-details" name="details" rows="3" class="w-full rounded-xl border border-gray-300 px-4 py-3 text-base outline-none focus:border-green-600 focus:ring-2 focus:ring-green-600/20" placeholder="Describe sorting, crushing, washing, or bagging format..."></textarea>
             </div>
             <button type="submit" class="button button-primary w-full justify-center mt-2">
-              Submit Supply Offer →
+              Submit Supply Offer
             </button>
           </form>
         ) : (
@@ -89,6 +96,7 @@ import { products, endpoint } from '../../data.js';
       </div>
     </div>
   </section>
+
   <script>
     const params = new URLSearchParams(window.location.search);
     const materialSlug = params.get("material");
@@ -108,4 +116,3 @@ import { products, endpoint } from '../../data.js';
     }
   </script>
 </BaseLayout>
-

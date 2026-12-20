@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/Base.astro';
 import { products, endpoint } from '../../data.js';
+import TradeSpecBlock from '../../components/TradeSpecBlock.astro';
 ---
 <BaseLayout
   title="Request a Quotation | Bukjum Materials Marketplace"
@@ -12,8 +13,9 @@ import { products, endpoint } from '../../data.js';
       <h1>Request a quotation for<br /><em>recycled commodities.</em></h1>
       <p>Based in Osun State, Nigeria, Bukjum aggregates and processes verified industrial recycling materials with dispatch across Nigeria and Africa.</p>
     </div>
-  </section>
   <section class="section">
+    <div class="container">
+      <TradeSpecBlock />
     <div class="container enquiry-grid">
       <div>
         <p class="eyebrow">BEFORE YOU ENQUIRE</p>

@@ -47,6 +47,17 @@ const productSchema = {
   <section class="section">
     <div class="container detail-grid">
       <div>
+        {product.image && (
+          <div class="detail-media" id="detail-media-wrap">
+            <img
+              src={product.image}
+              alt={product.imageAlt || product.name}
+              loading="eager"
+              onerror="document.getElementById('detail-media-wrap').style.display='none';"
+            />
+          </div>
+        )}
+
         <p class="eyebrow">PRODUCT DETAILS</p>
         <h2>Clear facts.<br /><em>Confirmed by quote.</em></h2>
         <p class="body-copy">{product.detail}</p>
@@ -67,8 +78,59 @@ const productSchema = {
         <a class="button button-primary" href={`/buyers/?material=${product.slug}`}>
           Request a quotation <span>↗</span>
         </a>
+
+        {product.videoUrl && (
+          <a
+            class="button video-button"
+            href={product.videoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Watch Yard Clip <span>↗</span>
+          </a>
+        )}
+
         <small>10-tonne minimum order · Final price subject to confirmation</small>
       </aside>
     </div>
   </section>
+
+  <style>
+    .detail-media {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 28px;
+      background: #f2f5f2;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .detail-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .video-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      margin-top: 12px;
+      padding: 12px 18px;
+      border: 1.5px solid #1e3524;
+      color: #1e3524;
+      background: transparent;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .video-button:hover {
+      background: rgba(30, 53, 36, 0.06);
+    }
+  </style>
 </BaseLayout>

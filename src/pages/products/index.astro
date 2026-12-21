@@ -30,14 +30,33 @@ import { products } from '../../data.js';
               0{i + 1} / MATERIAL
             </span>
 
-            <div class="flake-art" aria-hidden="true">
-              <span></span>
-              <span></span>
-              <span></span>
-              <span></span>
-              <span></span>
-              <span></span>
-            </div>
+            {p.image ? (
+              <div class="product-media">
+                <img
+                  src={p.image}
+                  alt={p.imageAlt || p.name}
+                  loading="lazy"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="flake-art media-fallback" aria-hidden="true" style="display:none;">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+              </div>
+            ) : (
+              <div class="flake-art" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+            )}
 
             <h2>{p.name}</h2>
 
@@ -49,7 +68,7 @@ import { products } from '../../data.js';
             </p>
 
             <p class="tag-line">
-              {p.tagLine}
+              {p.tagLine || (p.videoUrl ? 'Photo & yard video available' : 'Sink-float verification available')}
             </p>
           </a>
         ))}
@@ -94,6 +113,30 @@ import { products } from '../../data.js';
     .catalogue-card-link:focus-visible {
       outline: 3px solid #376b43;
       outline-offset: 4px;
+    }
+
+    .product-media {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 14px 0 18px;
+      background: rgba(0, 0, 0, 0.04);
+    }
+
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .media-fallback {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      align-items: center;
+      justify-content: center;
     }
 
     .catalogue-card-link p {
